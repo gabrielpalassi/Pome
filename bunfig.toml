@@ -9,6 +9,15 @@ bun = true
 [test]
 root = "tests"
 
+[lint]
+ignorePatterns = ["/.flatpak-builder/", "/build-dir/", "/dist/"]
+# Bun reports several recommended rules as warnings. Keep lint failures blocking.
+maxWarnings = 0
+
+[lint.rules]
+"@typescript-eslint/consistent-type-imports" = ["error", { prefer = "type-imports", fixStyle = "inline-type-imports" }]
+"@typescript-eslint/no-require-imports" = "error"
+
 [fmt]
 printWidth = 120
 ignorePatterns = ["build-dir/", "dist/", "node_modules/", "*.md"]

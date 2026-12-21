@@ -10,7 +10,7 @@ Pome keeps iCloud Drive available at `~/iCloud Drive` and reconnects when you lo
 
 The local Flatpak build currently targets x86-64 Linux and uses Wayland for the sign-in window. You will need:
 
-- Bun 1.4.4 for development commands (the Flatpak bundles the same version)
+- Bun 1.5.0 for development commands (the Flatpak bundles the same version)
 - `flatpak` and `flatpak-builder`
 - host FUSE mount support (`fusermount3` or `fusermount`)
 - a working desktop notification portal
@@ -56,8 +56,8 @@ bun run test
 | `bun run verify` | Check types, lint, and formatting without changing files |
 | `bun run verify:fix` | Check types and apply lint and formatting fixes |
 | `bun run typecheck` | Check TypeScript types |
-| `bun run lint` | Check ESLint rules |
-| `bun run lint:fix` | Apply ESLint fixes |
+| `bun run lint` | Check code with Bun's linter |
+| `bun run lint:fix` | Apply Bun's lint fixes |
 | `bun run format` | Check formatting |
 | `bun run format:fix` | Apply formatting fixes |
 | `bun run test` | Run tests directly against TypeScript |
@@ -67,8 +67,7 @@ bun run test
 | `bun run flatpak:clean` | Remove the Flatpak build directory and cache |
 | `bun src/pome.ts` | Run locally; requires rclone and Chrome or Chromium |
 
-- **Configuration:** `bunfig.toml` holds Bun and formatting settings; `tsconfig.json` configures types and editor support.
-- **Type checking:** `bun check` uses Bun's built-in checker. The `typescript` dependency supports ESLint's parser.
+- `bunfig.toml` configures Bun, linting, and formatting. `tsconfig.json` configures type checking and editor support.
 - **Production bundle:** Bun-targeted JavaScript with syntax and whitespace minification, a source map, and external dependencies in `node_modules`.
 
 Test packaging, autostart, notifications, sign-in, and host-command changes in the installed Flatpak too.

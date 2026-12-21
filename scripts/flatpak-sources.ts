@@ -12,7 +12,7 @@ export interface ArchiveSource {
   dest: string;
 }
 
-// Bun 1.4.4's registry cache stores extracted packages as name@version@@@1.
+// Bun 1.5.0's registry cache stores extracted packages as name@version@@@1.
 // Keep this layout in sync with the pinned Bun when upgrading it.
 export function generateSources(lockfile: Lockfile): ArchiveSource[] {
   if (lockfile.lockfileVersion !== 3) throw new Error("Expected Bun lockfile version 3; review the cache layout.");

@@ -3,9 +3,9 @@
   "version": "0.3.1",
   "description": "iCloud Drive for your Linux desktop.",
   "type": "module",
-  "packageManager": "bun@1.4.4",
+  "packageManager": "bun@1.5.0",
   "engines": {
-    "bun": ">=1.4.4"
+    "bun": ">=1.5.0"
   },
   "bin": {
     "pome": "dist/pome.js"
@@ -16,8 +16,8 @@
     "flatpak:install": "flatpak-builder --user --install --force-clean build-dir io.github.gabrielpalassi.Pome.local.yml",
     "flatpak:clean": "rm -rf build-dir .flatpak-builder",
     "typecheck": "bun check",
-    "lint": "eslint .",
-    "lint:fix": "eslint . --fix",
+    "lint": "bun lint --no-script",
+    "lint:fix": "bun lint --no-script --fix",
     "format": "bun fmt --check .",
     "format:fix": "bun fmt .",
     "verify": "bun run typecheck && bun run lint && bun run format",
@@ -34,10 +34,6 @@
     }
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
-    "@types/bun": "^1.4.4",
-    "eslint": "^10.2.1",
-    "typescript": "^5.9.3",
-    "typescript-eslint": "^8.59.0"
+    "@types/bun": "^1.5.0"
   }
 }
