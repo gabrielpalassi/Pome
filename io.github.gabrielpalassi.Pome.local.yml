@@ -3,6 +3,8 @@ runtime: org.freedesktop.Platform
 runtime-version: "26.08"
 sdk: org.freedesktop.Sdk
 command: pome
+build-options:
+  no-debuginfo: true
 finish-args:
   # Required for the sandboxed iCloud sign-in window
   - --share=network
